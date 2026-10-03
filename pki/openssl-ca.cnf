@@ -1,0 +1,62 @@
+# Minimal OpenSSL CA configuration for the security-lab root CA.
+# Used by: openssl ca ... -config pki/openssl-ca.cnf
+[ default ]
+ca_name           = security-lab-ca
+default_ca        = CA_default
+
+[ CA_default ]
+dir               = ./pki/ca
+certs             = $dir/certs
+new_certs_dir     = $dir/newcerts
+database          = $dir/index.txt
+serial            = $dir/serial
+crlnumber         = $dir/crlnumber
+certificate       = $dir/ca.crt.pem
+private_key       = $dir/ca.key.pem
+crl               = $dir/ca.crl.pem
+RANDFILE          = $dir/.rand
+
+default_days      = 375
+default_crl_days  = 30
+default_md        = sha256
+policy            = policy_loose
+email_in_dn       = no
+rand_serial       = no
+unique_subject    = no
+copy_extensions   = none
+
+[ policy_loose ]
+countryName             = optional
+stateOrProvinceName     = optional
+organizationName        = optional
+organizationalUnitName  = optional
+commonName              = supplied
+emailAddress            = optional
+
+# ---- req (used only to create the self-signed CA cert) ----
+[ req ]
+default_bits        = 4096
+default_md          = sha256
+prompt              = no
+distinguished_name  = ca_dn
+x509_extensions     = v3_ca
+
+[ ca_dn ]
+C  = RS
+O  = Security Lab
+CN = Security Lab Root CA
+
+[ v3_ca ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always,issuer
+basicConstraints       = critical, CA:TRUE
+keyUsage               = critical, keyCertSign, cRLSign
+
+# ---- extensions the CA applies when signing leaf certs ----
+[ v3_leaf ]
+basicConstraints       = CA:FALSE
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = clientAuth, emailProtection
+crlDistributionPoints  = URI:http://security-lab.local/ca.crl.pem

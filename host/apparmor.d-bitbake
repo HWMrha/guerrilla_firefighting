@@ -1,0 +1,11 @@
+# Install as /etc/apparmor.d/bitbake on Ubuntu 24.04+ to let BitBake create
+# unprivileged user namespaces (blocked by default via AppArmor).
+# The '/**/bitbake' path glob matches bitbake wherever the repo is cloned.
+# Load with:  sudo apparmor_parser -r /etc/apparmor.d/bitbake
+abi <abi/4.0>,
+include <tunables/global>
+
+profile bitbake /**/bitbake/bin/bitbake flags=(unconfined) {
+    userns,
+    include if exists <local/bitbake>
+}
