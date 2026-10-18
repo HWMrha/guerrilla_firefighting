@@ -1,0 +1,25 @@
+# Yocto build output and downloaded dependencies
+/build/
+/downloads/
+/sstate-cache/
+
+# Locally cloned Yocto layers and source tree
+/poky/
+/meta-arm/
+/meta-openembedded/
+/meta-rauc/
+/meta-security/
+/meta-selinux/
+
+# Local shell history
+/.kas_shell_history
+
+# Generated PKI material: keep only safe OpenSSL configurations
+/pki/*
+!/pki/ca/
+/pki/ca/*
+!/pki/ca/openssl.cnf
+!/pki/ca/openssl-crl.cnf
+
+# Generated test evidence and temporary outputs
+/scripts/p1-t*/evidence/
