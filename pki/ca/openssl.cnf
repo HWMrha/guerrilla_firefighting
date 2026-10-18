@@ -1,0 +1,50 @@
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir               = ./pki/ca
+database          = $dir/index.txt
+new_certs_dir     = $dir/newcerts
+certificate       = $dir/ca.crt.pem
+private_key       = $dir/private/ca.key.pem
+serial            = $dir/serial
+
+default_md        = sha256
+default_days      = 3650
+
+policy            = policy_strict
+x509_extensions   = v3_ca
+
+[ policy_strict ]
+countryName             = match
+organizationName        = match
+commonName              = supplied
+
+[ req ]
+default_bits            = 4096
+default_md              = sha256
+prompt                  = yes
+distinguished_name      = req_distinguished_name
+x509_extensions         = v3_ca
+
+[ req_distinguished_name ]
+countryName                     = Country Name (2 letter code)
+countryName_default             = RS
+
+organizationName               = Organization Name
+organizationName_default       = Security Lab
+
+commonName                     = Common Name
+commonName_default             = Security Lab Root CA
+
+[ v3_ca ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always,issuer
+basicConstraints       = critical, CA:TRUE
+keyUsage               = critical, keyCertSign, cRLSign
+
+[ v3_cert ]
+basicConstraints       = critical, CA:FALSE
+keyUsage               = critical, digitalSignature, keyEncipherment
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer

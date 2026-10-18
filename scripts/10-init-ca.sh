@@ -1,28 +1,55 @@
 #!/usr/bin/env bash
-# P1-T1  Create the self-signed root CA.
-# Run from the project root:  ./scripts/10-init-ca.sh
+# P1-T1: Initialize the Root CA without overwriting existing material.
 set -euo pipefail
-CFG=pki/openssl-ca.cnf
-CADIR=pki/ca
+umask 077
 
-mkdir -p "$CADIR/certs" "$CADIR/newcerts"
-touch "$CADIR/index.txt"
-[ -f "$CADIR/serial" ]   || echo 1000 > "$CADIR/serial"
-[ -f "$CADIR/crlnumber" ] || echo 1000 > "$CADIR/crlnumber"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd -- "$SCRIPT_DIR/.." && pwd)"
+cd "$ROOT_DIR"
 
-# 1+3) RSA-4096 CA key, passphrase-protected (never committed).
-if [ ! -f "$CADIR/ca.key.pem" ]; then
-  openssl genrsa -aes256 -out "$CADIR/ca.key.pem" 4096
-  chmod 600 "$CADIR/ca.key.pem"
+CFG="pki/ca/openssl.cnf"
+CADIR="pki/ca"
+KEY="$CADIR/private/ca.key.pem"
+CERT="$CADIR/ca.crt.pem"
+
+[[ -f "$CFG" ]] || {
+    echo "ERROR: Missing CA configuration: $CFG" >&2
+    exit 1
+}
+
+mkdir -p "$CADIR/private" "$CADIR/certs" \
+         "$CADIR/newcerts" "$CADIR/crl"
+
+if [[ -e "$CERT" && -e "$KEY" ]]; then
+    echo "CA already exists. Leaving existing key and certificate unchanged."
+    exit 0
 fi
 
-# Self-signed CA certificate (public, safe to commit).
-openssl req -x509 -new -config "$CFG" \
-  -key "$CADIR/ca.key.pem" \
-  -days 3650 -sha256 \
-  -extensions v3_ca \
-  -out "$CADIR/ca.crt.pem"
+if [[ -e "$CERT" || -e "$KEY" ]]; then
+    echo "ERROR: Incomplete CA state: key or certificate is missing." >&2
+    echo "Refusing to create or replace CA material automatically." >&2
+    exit 1
+fi
+
+touch "$CADIR/index.txt"
+[[ -f "$CADIR/serial" ]] || printf '1000\n' > "$CADIR/serial"
+[[ -f "$CADIR/crlnumber" ]] || printf '1000\n' > "$CADIR/crlnumber"
+
+if [[ ! -f "$KEY" ]]; then
+    openssl genrsa -aes256 -out "$KEY" 4096
+    chmod 600 "$KEY"
+fi
+
+openssl req -new -x509 \
+    -config "$CFG" \
+    -key "$KEY" \
+    -days 3650 \
+    -sha256 \
+    -extensions v3_ca \
+    -out "$CERT"
+
+chmod 644 "$CERT"
 
 echo "== CA certificate =="
-openssl x509 -in "$CADIR/ca.crt.pem" -noout -subject -issuer \
-  -ext basicConstraints,keyUsage
+openssl x509 -in "$CERT" -noout -subject -issuer \
+    -ext basicConstraints,keyUsage
