@@ -1,0 +1,357 @@
+NOTICE:  Booting Trusted Firmware
+NOTICE:  BL1: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL1: Built : 16:23:33, Apr 26 2024
+NOTICE:  BL1: Booting BL2
+NOTICE:  BL2: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL2: Built : 16:23:33, Apr 26 2024
+NOTICE:  BL1: Booting BL31
+NOTICE:  BL31: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  BL31: Built : 16:23:33, Apr 26 2024
+NOTICE:  P2-T2: Current EL=3, SCR_EL3.NS=0 (next EL: 0=Secure, 1=Non-secure)
+
+
+U-Boot 2024.01 (Jan 08 2024 - 15:37:48 +0000)
+
+DRAM:  1 GiB
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 32 MiB
+Loading Environment from Flash... *** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+No working controllers found
+Net:   eth0: virtio-net#30
+starting USB...
+No working controllers found
+## Loading kernel from FIT Image at 50000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... sha256,rsa2048:fit+ OK
+   Trying 'kernel-1' kernel subimage
+     Description:  Linux kernel (arm64 Image)
+     Created:      2026-11-10  19:57:30 UTC
+     Type:         Kernel Image
+     Compression:  uncompressed
+     Data Start:   0x500000e8
+     Data Size:    24709632 Bytes = 23.6 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x40400000
+     Entry Point:  0x40400000
+     Hash algo:    sha256
+     Hash value:   207db7f94da4ea85513a287f62482fd2ce8c32e2b84df97c8327cf76d0c3f76b
+   Verifying Hash Integrity ... sha256+ OK
+## Loading fdt from FIT Image at 50000000 ...
+   Using 'conf-1' configuration
+   Verifying Hash Integrity ... sha256,rsa2048:fit+ OK
+   Trying 'fdt-1' fdt subimage
+     Description:  QEMU virt DTB (dumpdtb)
+     Created:      2026-11-10  19:57:30 UTC
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x51790be8
+     Data Size:    9413 Bytes = 9.2 KiB
+     Architecture: AArch64
+     Hash algo:    sha256
+     Hash value:   2d2fc653026f39859e7b0850cb4b1549a9a6a4d55e8fdb70e71b1984b3abbe75
+   Verifying Hash Integrity ... sha256+ OK
+   Booting using the fdt blob at 0x51790be8
+Working FDT set to 51790be8
+   Loading Kernel Image
+   Loading Device Tree to 000000007d684000, end 000000007d6894c4 ... OK
+Working FDT set to 7d684000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+[    0.000000] Linux version 6.6.151-yocto-standard (oe-user@oe-host) (aarch64-poky-linux-gcc (GCC) 13.5.0, GNU ld (GNU Binutils) 2.42.0.20240723) #1 SMP PREEMPT Tue Aug 18 18:50:33 UTC 2026
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: 0x000000000e100000..0x000000000effffff (15360 KiB) nomap non-reusable optee_core@e100000
+[    0.000000] OF: reserved mem: 0x0000000042000000..0x00000000421fffff (2048 KiB) nomap non-reusable optee_shm@42000000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x0000000041ffffff]
+[    0.000000]   node   0: [mem 0x0000000042000000-0x00000000421fffff]
+[    0.000000]   node   0: [mem 0x0000000042200000-0x000000007fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.4
+[    0.000000] percpu: Embedded 28 pages/cpu s74984 r8192 d31512 u114688
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] CPU features: detected: ARM erratum 1742098
+[    0.000000] CPU features: detected: ARM erratum 832075
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: root=/dev/vda2 rw rootwait console=ttyAMA0
+[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 258048
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: mapped [mem 0x0000000079684000-0x000000007d684000] (64MB)
+[    0.000000] Memory: 932620K/1048576K available (13888K kernel code, 2050K rwdata, 3340K rodata, 4736K init, 579K bss, 115956K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] ftrace: allocating 43187 entries in 170 pages
+[    0.000000] ftrace: allocated 170 pages with 4 groups
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=4.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer(s) running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000157] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.028245] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.039579] Console: colour dummy device 80x25
+[    0.041312] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.041568] pid_max: default: 32768 minimum: 301
+[    0.043630] LSM: initializing lsm=capability,landlock,integrity
+[    0.044229] landlock: Up and running.
+[    0.048357] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.048445] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.104914] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.120454] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.127706] RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.128088] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.131519] rcu: Hierarchical SRCU implementation.
+[    0.131578] rcu: 	Max phase no-delay instances is 1000.
+[    0.139660] EFI services will not be available.
+[    0.141105] smp: Bringing up secondary CPUs ...
+[    0.150468] Detected PIPT I-cache on CPU1
+[    0.152674] CPU1: Booted secondary processor 0x0000000001 [0x411fd070]
+[    0.162511] Detected PIPT I-cache on CPU2
+[    0.163053] CPU2: Booted secondary processor 0x0000000002 [0x411fd070]
+[    0.167188] Detected PIPT I-cache on CPU3
+[    0.167478] CPU3: Booted secondary processor 0x0000000003 [0x411fd070]
+[    0.168763] smp: Brought up 1 node, 4 CPUs
+[    0.168824] SMP: Total of 4 processors activated.
+[    0.168935] CPU features: detected: 32-bit EL0 Support
+[    0.169014] CPU features: detected: CRC32 instructions
+[    0.173798] CPU: All CPU(s) started at EL1
+[    0.173878] alternatives: applying system-wide alternatives
+[    0.206996] devtmpfs: initialized
+[    0.222620] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.222821] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.230248] DMI not present or invalid.
+[    0.266037] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.273633] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.274154] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.274300] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.280586] thermal_sys: Registered thermal governor 'step_wise'
+[    0.282792] cpuidle: using governor ladder
+[    0.284053] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.285557] ASID allocator initialised with 65536 entries
+[    0.286462] Serial: AMBA PL011 UART driver
+[    0.324990] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.326889] printk: console [ttyAMA0] enabled
+[    0.394562] Modules: 26576 pages in range for non-PLT usage
+[    0.394632] Modules: 518096 pages in range for PLT usage
+[    0.480951] raid6: neonx8   gen()  2279 MB/s
+[    0.552184] raid6: neonx4   gen()  1852 MB/s
+[    0.623566] raid6: neonx2   gen()  1286 MB/s
+[    0.694037] raid6: neonx1   gen()   730 MB/s
+[    0.765428] raid6: int64x8  gen()   992 MB/s
+[    0.837223] raid6: int64x4  gen()  1170 MB/s
+[    0.908957] raid6: int64x2  gen()   976 MB/s
+[    0.980277] raid6: int64x1  gen()   983 MB/s
+[    0.980684] raid6: using algorithm neonx8 gen() 2279 MB/s
+[    1.052386] raid6: .... xor() 730 MB/s, rmw enabled
+[    1.053274] raid6: using neon recovery algorithm
+[    1.056762] ACPI: Interpreter disabled.
+[    1.060098] iommu: Default domain type: Translated
+[    1.060610] iommu: DMA domain TLB invalidation policy: strict mode
+[    1.064124] SCSI subsystem initialized
+[    1.066046] usbcore: registered new interface driver usbfs
+[    1.067176] usbcore: registered new interface driver hub
+[    1.068229] usbcore: registered new device driver usb
+[    1.070292] pps_core: LinuxPPS API ver. 1 registered
+[    1.071132] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.072806] PTP clock support registered
+[    1.095107] vgaarb: loaded
+[    1.097289] clocksource: Switched to clocksource arch_sys_counter
+[    1.287030] pnp: PnP ACPI: disabled
+[    1.347852] NET: Registered PF_INET protocol family
+[    1.350891] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    1.364778] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    1.366676] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.367394] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    1.368320] TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+[    1.370133] TCP: Hash tables configured (established 8192 bind 8192)
+[    1.373812] UDP hash table entries: 512 (order: 2, 16384 bytes, linear)
+[    1.374904] UDP-Lite hash table entries: 512 (order: 2, 16384 bytes, linear)
+[    1.378418] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.384010] RPC: Registered named UNIX socket transport module.
+[    1.384554] RPC: Registered udp transport module.
+[    1.384971] RPC: Registered tcp transport module.
+[    1.386895] RPC: Registered tcp-with-tls transport module.
+[    1.387158] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    1.387737] PCI: CLS 0 bytes, default 64
+[    1.402005] workingset: timestamp_bits=46 max_order=18 bucket_order=0
+[    1.413380] NFS: Registering the id_resolver key type
+[    1.416107] Key type id_resolver registered
+[    1.416468] Key type id_legacy registered
+[    1.424363] Key type cifs.idmap registered
+[    1.527035] xor: measuring software checksum speed
+[    1.528858]    8regs           :  2455 MB/sec
+[    1.531798]    32regs          :  2522 MB/sec
+[    1.534673]    arm64_neon      :  1274 MB/sec
+[    1.535150] xor: using function: 32regs (2522 MB/sec)
+[    1.536284] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+[    1.538344] io scheduler mq-deadline registered
+[    1.538794] io scheduler kyber registered
+[    1.546695] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    1.548461] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    1.550864] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    1.551905] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    1.553885] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    1.555251] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    1.559612] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    1.560407] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    1.561494] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    1.562041] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    1.562626] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    1.566383] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000
+[    1.655619] brd: module loaded
+[    1.658335] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    1.671367] virtio_blk virtio1: [vda] 736546 512-byte logical blocks (377 MB/360 MiB)
+[    1.714895]  vda: vda1 vda2
+[    1.746608] rtc-pl031 9010000.pl031: registered as rtc0
+[    1.747583] rtc-pl031 9010000.pl031: setting system clock to 2026-11-10T20:24:25 UTC (1794342265)
+[    1.752569] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    1.755733] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    1.759243] usbcore: registered new interface driver usbhid
+[    1.759551] usbhid: USB HID core driver
+[    1.764912] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
+[    1.767071] optee: probing for conduit method.
+[    1.768527] optee: revision 4.1 (18b424c2)
+[    1.776332] optee: Asynchronous notifications enabled
+[    1.778600] optee: dynamic shared memory is enabled
+[    1.798052] optee: initialized driver
+[    1.799599] u32 classifier
+[    1.799757]     input device check on
+[    1.799953]     Actions configured
+[    1.803711] NET: Registered PF_INET6 protocol family
+[    1.816555] Segment Routing with IPv6
+[    1.817554] In-situ OAM (IOAM) with IPv6
+[    1.819310] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.823701] NET: Registered PF_PACKET protocol family
+[    1.824756] Bridge firewalling registered
+[    1.826960] Key type dns_resolver registered
+[    1.828090] NET: Registered PF_VSOCK protocol family
+[    1.854558] registered taskstats version 1
+[    1.888238] Key type .fscrypt registered
+[    1.888619] Key type fscrypt-provisioning registered
+[    1.900251] Btrfs loaded, zoned=no, fsverity=no
+[    1.931586] Key type encrypted registered
+[    1.936175] printk: console [netcon0] enabled
+[    1.936570] netconsole: network logging started
+[    1.940549] clk: Disabling unused clocks
+[    1.950526] md: Waiting for all devices to be available before autodetect
+[    1.950831] md: If you don't use raid, use raid=noautodetect
+[    1.951371] md: Autodetecting RAID arrays.
+[    1.951666] md: autorun ...
+[    1.951909] md: ... autorun DONE.
+[    2.131475] EXT4-fs (vda2): mounted filesystem c60cdc32-11a6-4ccd-a0c4-68f7f1190374 r/w with ordered data mode. Quota mode: disabled.
+[    2.132515] VFS: Mounted root (ext4 filesystem) on device 253:2.
+[    2.136210] devtmpfs: mounted
+[    2.234224] Freeing unused kernel memory: 4736K
+[    2.236191] Run /sbin/init as init process
+INIT: version 3.04 booting
+Framebuffer /dev/fb0 not detected
+Boot splashscreen disabled
+[    3.401660] EXT4-fs (vda1): mounted filesystem 27fe3d88-b961-4718-a8d0-a30f7dfd8c6c r/w with ordered data mode. Quota mode: disabled.
+Starting udev
+[    4.503586] udevd[126]: starting version 3.2.14
+[    5.790310] random: crng init done
+[    5.914823] udevd[127]: starting eudev-3.2.14
+[    7.166335] EXT4-fs (vda2): re-mounted c60cdc32-11a6-4ccd-a0c4-68f7f1190374.
+ALSA: Restoring mixer settings...
+INIT: Entering runlevel: 5
+Configuring network interfaces... done.
+Starting system message bus: dbus.
+Starting OpenBSD Secure Shell server: sshd
+  generating ssh RSA host key...
+  generating ssh ECDSA host key...
+  generating ssh ED25519 host key...
+done.
+Starting OP-TEE Supplicant: tee-supplicant.
+Starting rpcbind daemon...done.
+Starting bluetooth: bluetoothd.
+Starting syslogd/klogd: done
+ * Starting Avahi mDNS/DNS-SD Daemon: avahi-daemon
+   ...done.
+
+Poky (Yocto Project Reference Distro) 5.0.20 qemuarm64-secureboot /dev/ttyAMA0
+
+qemuarm64-secureboot login: root
+
+WARNING: Poky is a reference Yocto Project distribution that should be used for
+testing and development purposes only. It is recommended that you create your
+own distribution for production use.
+
+7[r[999;999H[6n8root@qemuarm64-secureboot:~# ls /lib/optee_armtz/
+023f8f1a-292a-432b-8fc4-de8471358067.ta  f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta
+80a4c275-0a47-4905-8285-1486a9771a08.ta  fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta
+8aaaf200-2450-11e4-abe2-0002a5d5c51b.ta
+root@qemuarm64-secureboot:~# M=/usr/lib/libckteec.so.0
+root@qemuarm64-secureboot:~# pkcs11-tool --module $M --list-slots
+Available slots:
+Slot 0 (0x0): OP-TEE PKCS11 TA - TEE UUID 94e9ab89-4c43-56ea-8b35-45dc07226830
+  token state:   uninitialized
+Slot 1 (0x1): OP-TEE PKCS11 TA - TEE UUID 94e9ab89-4c43-56ea-8b35-45dc07226830
+  token state:   uninitialized
+Slot 2 (0x2): OP-TEE PKCS11 TA - TEE UUID 94e9ab89-4c43-56ea-8b35-45dc07226830
+  token state:   uninitialized
+root@qemuarm64-secureboot:~# pkcs11-tool --module $M --slot 0 --init-token --label lab-token
+Please enter the new SO PIN: 
+Please enter the new SO PIN (again): 
+Token successfully initialized
+root@qemuarm64-secureboot:~# pkcs11-tool --module $M --slot 0 --init-pin --login --login-type so
+Logging in to "lab-token".
+Please enter SO PIN: 
+error: PKCS11 function C_Login failed: rv = CKR_PIN_INCORRECT (0xa0)
+Aborting.
+root@qemuarm64-secureboot:~# pkcs11-tool --module $M --slot 0 --init-pin --login --login-type so
+Logging in to "lab-token".
+WARNING: SO PIN count low
+Please enter SO PIN: 
+Please enter the new PIN: 
+Please enter the new PIN again: 
+User PIN successfully initialized
+root@qemuarm64-secureboot:~# pkcs11-tool --module $M --list-slots
+Available slots:
+Slot 0 (0x0): OP-TEE PKCS11 TA - TEE UUID 94e9ab89-4c43-56ea-8b35-45dc07226830
+  token label        : lab-token
+  token manufacturer : Linaro
+  token model        : OP-TEE TA
+  token flags        : login required, rng, token initialized, PIN initialized
+  hardware version   : 0.0
+  firmware version   : 0.1
+  serial num         : 0000000000000000
+  pin min/max        : 4/128
+Slot 1 (0x1): OP-TEE PKCS11 TA - TEE UUID 94e9ab89-4c43-56ea-8b35-45dc07226830
+  token state:   uninitialized
+Slot 2 (0x2): OP-TEE PKCS11 TA - TEE UUID 94e9ab89-4c43-56ea-8b35-45dc07226830
+  token state:   uninitialized
+root@qemuarm64-secureboot:~# pkcs11-tool --module $M --slot 0 --login --list-objects
+Logging in to "lab-token".
+Please enter User PIN: 
+root@qemuarm64-secureboot:~# QEMU: Terminated
+
