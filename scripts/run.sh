@@ -8,6 +8,7 @@
 #   ssh -p 2222 root@localhost
 set -euo pipefail
 DEPLOY="${1:?usage: run.sh <.../deploy/images/qemuarm64-secureboot>}"
+shift
 ROOTFS="${DEPLOY}/core-image-base-qemuarm64-secureboot.rootfs.wic.qcow2"
 
 exec qemu-system-aarch64 \
@@ -19,4 +20,4 @@ exec qemu-system-aarch64 \
   -device virtio-blk-device,drive=hd0 \
   -netdev user,id=net0,hostfwd=tcp::2222-:22 \
   -device virtio-net-device,netdev=net0 \
-  -nographic
+  -nographic "$@"

@@ -1,0 +1,57 @@
+/*
+ * P4-T2: kernel + DTB with a signed configuration for qemuarm64-secureboot.
+ *
+ * Images carry only hashes; the signature lives in the configuration node and
+ * covers the config itself plus the hashes of every image it references.
+ *
+ * key-name-hint and algo must match the key whose public part sits in
+ * U-Boot's control DTB from P4-T1 (/signature/key-<name>, required = "conf").
+ */
+/dts-v1/;
+
+/ {
+	description = "qemuarm64-secureboot: signed kernel + DTB";
+	#address-cells = <1>;
+
+	images {
+		kernel-1 {
+			description = "Linux kernel (arm64 Image)";
+			data = /incbin/("Image");
+			type = "kernel";
+			arch = "arm64";
+			os = "linux";
+			compression = "none";
+			load = <0x40400000>;
+			entry = <0x40400000>;
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+
+		fdt-1 {
+			description = "virt DTB after TF-A + OP-TEE fixups";
+			data = /incbin/("virt.dtb");
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+	};
+
+	configurations {
+		default = "conf-1";
+
+		conf-1 {
+			description = "Signed kernel + DTB";
+			kernel = "kernel-1";
+			fdt = "fdt-1";
+			signature-1 {
+				algo = "sha256,rsa2048";
+				key-name-hint = "fit";
+				sign-images = "kernel", "fdt";
+			};
+		};
+	};
+};

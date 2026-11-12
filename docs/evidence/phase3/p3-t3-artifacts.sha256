@@ -1,0 +1,5 @@
+1c0baf8b6dc48877f6dfb3eec456108c6a7045403cfd44f4d907906a54e406cc  build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4/build/qemu/release/rotpk_sha256.bin
+39c4f68d7c572a58769da18b49b4449a514a9dfc65e944053c6eac8cfb0041a6  build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4/build/qemu/release/bl1.bin
+fcc5ac109e40f37d8c01642e417a80a1e4246d9db4b7c39af5d89a013f346273  build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4/build/qemu/release/bl2.bin
+7152f76e3ea30b57ef65af9e7d7603026453c1442ddb8ffe6c6fc108cbd7fda5  build/tmp/work/qemuarm64_secureboot-poky-linux/trusted-firmware-a/2.10.4/build/qemu/release/fip.bin
+588457d262c74d4cb488ddbe9ced5b97e9665eecc676a1a93378fa7fabec9e2c  build/tmp/deploy/images/qemuarm64-secureboot/flash.bin

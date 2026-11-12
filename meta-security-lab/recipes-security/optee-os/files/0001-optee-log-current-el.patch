@@ -1,0 +1,17 @@
+--- a/core/arch/arm/kernel/boot.c
++++ b/core/arch/arm/kernel/boot.c
+@@ -1201,6 +1201,14 @@
+ 	update_external_dt();
+ 	configure_console_from_dt();
+ 
++	{
++		unsigned long current_el;
++
++		__asm__ volatile("mrs %0, CurrentEL" : "=r" (current_el));
++		IMSG("P2-T3: OP-TEE CurrentEL=%lu",
++		     (current_el >> 2) & 0x3);
++	}
++
+ 	IMSG("OP-TEE version: %s", core_v_str);
+ 	if (IS_ENABLED(CFG_INSECURE)) {
+ 		IMSG("WARNING: This OP-TEE configuration might be insecure!");

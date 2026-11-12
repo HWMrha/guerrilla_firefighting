@@ -1,0 +1,24 @@
+P3-T1: TF-A key validation
+Date: 2026-10-27T23:35:48+01:00
+OpenSSL: OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+Key directory permissions:
+700 drwx------
+
+Private-key validation:
+rot_key.pem: RSA key ok
+trusted_world_key.pem: RSA key ok
+non_trusted_world_key.pem: RSA key ok
+bl31_key.pem: RSA key ok
+bl32_key.pem: RSA key ok
+bl33_key.pem: RSA key ok
+
+SHA-256 fingerprints of public keys:
+bl31_key.pem: SHA2-256(stdin)= d869896eeb3f5d63f89216b4c15b9918c236b8025c52dc2fc1acdab51ad9f794
+bl32_key.pem: SHA2-256(stdin)= c9e31e2da08a3f041464ab45ec46e1f98dbb496d1a30d72c009d1fcc42f3ee7a
+bl33_key.pem: SHA2-256(stdin)= 8d6adae90496f841d5a1c72fa8ec40b4be12146c75b24300380f06a7afc24693
+non_trusted_world_key.pem: SHA2-256(stdin)= 99be99019caf780119f40c5531edeaaee46832ddbc3e5f0b36731b44fd9855a3
+rot_key.pem: SHA2-256(stdin)= 8be2af5c3902716b5adb220c1d051b730c115121f6d2b3fed369643f2cff84a2
+trusted_world_key.pem: SHA2-256(stdin)= bd711aaca761b79cf6bca9eee05cf0a444ccb606d1a4059f9d71620c049bb56a
+
+Scope: key generation and validation only.
+TRUSTED_BOARD_BOOT has not been enabled by this task.

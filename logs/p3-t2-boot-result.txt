@@ -1,0 +1,9 @@
+Phase 3, P3-T2 — build and boot evidence
+
+- TRUSTED_BOARD_BOOT=1 and GENERATE_COT=1 were passed to the TF-A make command.
+- fip.bin contains BL2, BL31, BL32, BL33 and the expected TBB certificates.
+- fip.bin matches the FIP extracted from flash.bin-qemu at offset 256 KiB.
+- QEMU booted Linux 6.6.151-yocto-standard on aarch64.
+- Linux detected and initialized the OP-TEE driver.
+- This confirms successful boot, but does not by itself prove every
+  signature verification step or tamper rejection.

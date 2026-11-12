@@ -1,0 +1,20 @@
+From: Security Lab
+Subject: [PATCH] trusted-firmware-a: Log EL and security control state
+
+Log the current exception level and SCR_EL3.NS during BL31 startup.
+
+Upstream-Status: Inappropriate [Phase 2 lab-specific instrumentation]
+
+--- a/bl31/bl31_main.c
++++ b/bl31/bl31_main.c
+@@ -127,6 +127,10 @@
+ 	NOTICE("BL31: %s\n", version_string);
+ 	NOTICE("BL31: %s\n", build_message);
+ 
++	NOTICE("P2-T2: Current EL=%u, SCR_EL3.NS=%u (next EL: 0=Secure, 1=Non-secure)\n",
++	       get_current_el(),
++	       (unsigned int)((read_scr_el3() & SCR_NS_BIT) != 0U));
++
+ #if FEATURE_DETECTION
+ 	/* Detect if features enabled during compilation are supported by PE. */
+ 	detect_arch_features();
