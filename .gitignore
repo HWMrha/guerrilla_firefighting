@@ -53,3 +53,9 @@ pseudodone
 .DS_Store
 __pycache__/
 *.pyc
+
+# Phase 6-7 vuln lab artefacts (regenerable)
+/vuln/build/
+/vuln/pattern
+/vuln/payload
+/vuln/fmt_write
