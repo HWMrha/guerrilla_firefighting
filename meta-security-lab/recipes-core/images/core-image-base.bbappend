@@ -4,3 +4,4 @@
 #   libp11       OpenSSL pkcs11 engine (P5-T3)
 # libckteec, the PKCS#11 library that talks to the TA, comes with optee-client.
 IMAGE_INSTALL:append = " optee-os-ta opensc libp11"
+IMAGE_INSTALL:append = " sysctl-hardening"
