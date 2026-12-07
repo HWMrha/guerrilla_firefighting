@@ -5,3 +5,17 @@
 # libckteec, the PKCS#11 library that talks to the TA, comes with optee-client.
 IMAGE_INSTALL:append = " optee-os-ta opensc libp11"
 IMAGE_INSTALL:append = " sysctl-hardening"
+IMAGE_FEATURES += "read-only-rootfs"
+
+# P9-T3: minimizuj setuid povrsinu (root-only image) + alat za audit caps
+IMAGE_INSTALL:append = " libcap-bin"
+
+remove_unneeded_setuid() {
+    for b in /bin/su.shadow /usr/bin/newgrp.shadow /bin/busybox.suid \
+             /sbin/shutdown.sysvinit /sbin/halt.sysvinit; do
+        [ -e "${IMAGE_ROOTFS}$b" ] && chmod u-s,g-s "${IMAGE_ROOTFS}$b"
+    done
+    # dbus-daemon-launch-helper namerno OSTAJE (system D-Bus aktivacija)
+}
+ROOTFS_POSTPROCESS_COMMAND += "remove_unneeded_setuid;"
+IMAGE_INSTALL:append = " seccomp-demo"
