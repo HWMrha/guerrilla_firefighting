@@ -13,6 +13,7 @@ local_conf_header:
   meta-security-lab: |
     # SSH + on-target debugging for development.
     EXTRA_IMAGE_FEATURES = "ssh-server-openssh debug-tweaks tools-debug"
+    INIT_MANAGER = "systemd"
     IMAGE_INSTALL:append = " optee-client optee-ta-currentel optee-ca-currentel"
     # Keep sstate/downloads outside the per-build tree so rebuilds are fast.
     DL_DIR ?= "${TOPDIR}/../downloads"

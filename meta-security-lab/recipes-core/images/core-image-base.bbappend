@@ -13,9 +13,11 @@ IMAGE_INSTALL:append = " libcap-bin"
 remove_unneeded_setuid() {
     for b in /bin/su.shadow /usr/bin/newgrp.shadow /bin/busybox.suid \
              /sbin/shutdown.sysvinit /sbin/halt.sysvinit; do
-        [ -e "${IMAGE_ROOTFS}$b" ] && chmod u-s,g-s "${IMAGE_ROOTFS}$b"
+        if [ -e "${IMAGE_ROOTFS}$b" ]; then chmod u-s,g-s "${IMAGE_ROOTFS}$b"; fi
     done
     # dbus-daemon-launch-helper namerno OSTAJE (system D-Bus aktivacija)
+    true
 }
 ROOTFS_POSTPROCESS_COMMAND += "remove_unneeded_setuid;"
 IMAGE_INSTALL:append = " seccomp-demo"
+IMAGE_INSTALL:append = " demo-service systemd-analyze"

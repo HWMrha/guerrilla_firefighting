@@ -1,0 +1,26 @@
+[Unit]
+Description=Demo daemon (hardened sandbox)
+[Service]
+ExecStart=/usr/bin/demo-daemon
+RuntimeDirectory=demo
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectHostname=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged ~@obsolete
+MemoryDenyWriteExecute=yes
+[Install]
+WantedBy=multi-user.target
