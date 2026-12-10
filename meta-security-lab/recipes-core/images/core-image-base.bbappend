@@ -21,3 +21,8 @@ remove_unneeded_setuid() {
 ROOTFS_POSTPROCESS_COMMAND += "remove_unneeded_setuid;"
 IMAGE_INSTALL:append = " seccomp-demo"
 IMAGE_INSTALL:append = " demo-service systemd-analyze"
+
+# P10-T3: SELinux (build-time labeling za ro-rootfs; targeted policy)
+inherit selinux-image
+IMAGE_INSTALL:append = " packagegroup-core-selinux"
+IMAGE_INSTALL:append = " tftp-demo"
