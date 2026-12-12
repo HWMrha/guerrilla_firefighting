@@ -18,6 +18,7 @@ local_conf_header:
     PREFERRED_PROVIDER_virtual/refpolicy = "refpolicy-targeted"
     PREFERRED_RPROVIDER_coreutils = "coreutils"
     BBMASK += "recipes-core/uutils-coreutils/"
+    WKS_FILE = "qemuarm64-ab.wks"
     IMAGE_INSTALL:append = " optee-client optee-ta-currentel optee-ca-currentel"
     # Keep sstate/downloads outside the per-build tree so rebuilds are fast.
     DL_DIR ?= "${TOPDIR}/../downloads"

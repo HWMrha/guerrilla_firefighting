@@ -1,0 +1,10 @@
+# P11-T1: U-Boot env (FAT) + two independent rootfs slots + persistent data.
+# vda1 uboot   - uboot.env, read/written by U-Boot and fw_setenv
+# vda2 rootfsA - slot A, populated by the build
+# vda3 rootfsB - slot B, empty until the first RAUC install
+# vda4 data    - RAUC status, survives slot switches
+part /uboot --source bootimg-partition --no-fstab-update --ondisk vda --fstype=vfat --label uboot --fixed-size 16M --align 1024
+part /      --source rootfs --no-fstab-update --ondisk vda --fstype=ext4 --label rootfsA --fixed-size 768M --align 1024
+part        --ondisk vda --fstype=ext4 --label rootfsB --fixed-size 768M --align 1024
+part /data --no-fstab-update  --ondisk vda --fstype=ext4 --label data --fixed-size 64M --align 1024
+bootloader --ptable gpt

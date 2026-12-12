@@ -26,3 +26,10 @@ IMAGE_INSTALL:append = " demo-service systemd-analyze"
 inherit selinux-image
 IMAGE_INSTALL:append = " packagegroup-core-selinux"
 IMAGE_INSTALL:append = " tftp-demo"
+IMAGE_INSTALL:append = " uboot-env-config"
+
+# P11-T2: wic copies uboot.env from DEPLOY_DIR_IMAGE onto vda1
+do_image_wic[depends] += "uboot-env-image:do_deploy"
+# Machine conf sets IMAGE_BOOT_FILES = "${KERNEL_IMAGETYPE}" after local.conf,
+# so it is set here. The kernel comes from the signed FIT on the slot, not vda1.
+IMAGE_BOOT_FILES = "uboot.env"
