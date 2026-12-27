@@ -14,7 +14,7 @@ local_conf_header:
     # SSH + on-target debugging for development.
     EXTRA_IMAGE_FEATURES = "ssh-server-openssh debug-tweaks tools-debug"
     INIT_MANAGER = "systemd"
-    DISTRO_FEATURES:append = " acl xattr pam selinux"
+    DISTRO_FEATURES:append = " acl xattr pam selinux rauc"
     PREFERRED_PROVIDER_virtual/refpolicy = "refpolicy-targeted"
     PREFERRED_RPROVIDER_coreutils = "coreutils"
     BBMASK += "recipes-core/uutils-coreutils/"

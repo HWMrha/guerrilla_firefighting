@@ -6,5 +6,5 @@
 part /uboot --source bootimg-partition --no-fstab-update --ondisk vda --fstype=vfat --label uboot --fixed-size 16M --align 1024
 part /      --source rootfs --no-fstab-update --ondisk vda --fstype=ext4 --label rootfsA --fixed-size 768M --align 1024
 part        --ondisk vda --fstype=ext4 --label rootfsB --fixed-size 768M --align 1024
-part /data --no-fstab-update  --ondisk vda --fstype=ext4 --label data --fixed-size 64M --align 1024
+part /data --no-fstab-update  --ondisk vda --fstype=ext4 --label data --fixed-size 512M --align 1024
 bootloader --ptable gpt

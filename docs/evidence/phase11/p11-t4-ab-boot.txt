@@ -1,0 +1,11 @@
+# good update (build/t4-final.log)
+A/B: booting slot B (A_LEFT=3 B_LEFT=2)
+
+# broken update, automatic rollback (build/t4-rollback.log)
+A/B: booting slot A (A_LEFT=2 B_LEFT=3)
+Kernel panic - not syncing: No working init found
+A/B: booting slot A (A_LEFT=1 B_LEFT=3)
+Kernel panic - not syncing: No working init found
+A/B: booting slot A (A_LEFT=0 B_LEFT=3)
+Kernel panic - not syncing: No working init found
+A/B: booting slot B (A_LEFT=0 B_LEFT=2)

@@ -33,3 +33,5 @@ do_image_wic[depends] += "uboot-env-image:do_deploy"
 # Machine conf sets IMAGE_BOOT_FILES = "${KERNEL_IMAGETYPE}" after local.conf,
 # so it is set here. The kernel comes from the signed FIT on the slot, not vda1.
 IMAGE_BOOT_FILES = "uboot.env"
+IMAGE_INSTALL:append = " rauc"
+IMAGE_INSTALL:append = " signed-fit rauc-mark-good"

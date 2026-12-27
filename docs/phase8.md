@@ -32,3 +32,10 @@ kptr_restrict=2, dmesg_restrict=1, yama.ptrace_scope=1; /dev/mem ne postoji (DEV
   kptr_restrict=0 -> ffffffdd19810000 (leak, kao u baseline-u)
 KASLR po bootovima: BOOT-1 _stext=ffffffdd19810000, BOOT-2=ffffffdb1e010000 -> varira.
 Caveat: kaslr-seed entropija pod TCG/-kernel je slaba, ali randomizacija po bootu postoji.
+
+## Limitation: KASLR in the signed boot chain
+
+The KASLR measurements above were taken with `qemu -kernel`, where QEMU supplies the seed.
+In the full chain (TF-A -> U-Boot -> signed FIT) the kernel prints `KASLR disabled due to
+lack of seed`: Phase 4 removed kaslr-seed from the signed DTB so it is not the same on
+every boot, and nothing generates a new one yet. Fix: let U-Boot add a fresh seed.
