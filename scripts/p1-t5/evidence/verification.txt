@@ -1,0 +1,31 @@
+P1-T5 — Certificate Revocation and CRL Enforcement
+UTC time: 2026-10-18 18:35:00
+
+=== Revoked certificate ===
+subject=C = RS, O = Security Lab, CN = target.security-lab.local
+issuer=C = RS, O = Security Lab, CN = Security Lab Root CA
+serial=3857944415B2BE9903806CB2CFA7EA53DE8EBF4E
+
+=== CRL validity ===
+issuer=C = RS, O = Security Lab, CN = Security Lab Root CA
+lastUpdate=Oct 18 18:35:00 2026 GMT
+nextUpdate=Nov 17 18:35:00 2026 GMT
+
+=== Revoked serial number in CRL ===
+Revoked Certificates:
+    Serial Number: 3857944415B2BE9903806CB2CFA7EA53DE8EBF4E
+        Revocation Date: Oct 18 15:22:11 2026 GMT
+    Serial Number: 3A68BCFD0692CBC7E06EB9DF15C4F2F7308B11FF
+        Revocation Date: Oct 12 20:59:58 2026 GMT
+        CRL entry extensions:
+
+=== Test 1: verification without CRL checking ===
+pki/certs/target.crt.pem: OK
+
+=== Test 2: verification with CRL checking ===
+C = RS, O = Security Lab, CN = target.security-lab.local
+error 23 at 0 depth lookup: certificate revoked
+error pki/certs/target.crt.pem: verification failed
+Exit status: 2
+
+PASS: certificate passes without CRL checking and is rejected with CRL checking.

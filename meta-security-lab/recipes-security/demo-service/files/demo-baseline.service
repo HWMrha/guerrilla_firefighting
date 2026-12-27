@@ -1,0 +1,7 @@
+[Unit]
+Description=Demo daemon (baseline, no sandbox)
+[Service]
+ExecStart=/usr/bin/demo-daemon
+RuntimeDirectory=demo
+[Install]
+WantedBy=multi-user.target

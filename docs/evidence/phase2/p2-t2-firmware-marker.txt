@@ -1,0 +1,1 @@
+P2-T2: Current EL=%u, SCR_EL3.NS=%u (next EL: 0=Secure, 1=Non-secure)

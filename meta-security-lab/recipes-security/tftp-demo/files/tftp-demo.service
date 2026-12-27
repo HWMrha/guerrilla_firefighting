@@ -1,0 +1,6 @@
+[Unit]
+Description=TFTP server for SELinux enforcement demo
+After=network.target
+
+[Service]
+ExecStart=/usr/sbin/in.tftpd -L -v -s /var/volatile/tftpboot

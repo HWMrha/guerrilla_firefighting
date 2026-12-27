@@ -1,0 +1,11 @@
+Phase: 2
+Task: P2-T2
+Target: qemuarm64-secureboot
+
+NOTICE:  Booting Trusted Firmware
+NOTICE:  BL31: v2.10.4(release):lts-v2.10.4-dirty
+NOTICE:  P2-T2: Current EL=3, SCR_EL3.NS=0 (next EL: 0=Secure, 1=Non-secure)
+
+Result: The custom BL31 instrumentation executed during QEMU boot.
+Current exception level: EL3
+SCR_EL3.NS: 0

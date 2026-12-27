@@ -1,0 +1,10 @@
+#ifndef CURRENTEL_TA_H
+#define CURRENTEL_TA_H
+
+#define TA_CURRENTEL_UUID \
+    { 0x8aaaf200, 0x2450, 0x11e4, \
+      { 0xab, 0xe2, 0x00, 0x02, 0xa5, 0xd5, 0xc5, 0x1b } }
+
+#define TA_CURRENTEL_CMD_READ 0
+
+#endif

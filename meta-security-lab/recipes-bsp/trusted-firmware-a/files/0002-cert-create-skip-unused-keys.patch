@@ -1,0 +1,42 @@
+From: Security Lab
+Subject: [PATCH] cert_create: skip keys unused by requested certificates
+
+--- a/tools/cert_create/src/main.c
++++ b/tools/cert_create/src/main.c
+@@ -433,6 +433,36 @@
+ 
+ 	/* Load private keys from files (or generate new ones) */
+ 	for (i = 0 ; i < num_keys ; i++) {
++		bool key_required = false;
++		int cert_idx, ext_idx;
++
++		/* Ignore keys not referenced by any requested certificate. */
++		for (cert_idx = 0; cert_idx < num_certs && !key_required;
++		     cert_idx++) {
++			if (certs[cert_idx].fn == NULL)
++				continue;
++
++			/* Include certificate and issuer signing keys. */
++			if (certs[cert_idx].key == i ||
++			    certs[certs[cert_idx].issuer].key == i) {
++				key_required = true;
++				break;
++			}
++			
++			for (ext_idx = 0; ext_idx < certs[cert_idx].num_ext;
++			     ext_idx++) {
++				ext_t *ext = &extensions[certs[cert_idx].ext[ext_idx]];
++
++				if (ext->type == EXT_TYPE_PKEY &&
++				    ext->attr.key == i) {
++					key_required = true;
++					break;
++				}
++			}
++		}
++
++		if (!key_required)
++			continue;
+ #if !USING_OPENSSL3
+ 		if (!key_new(&keys[i])) {
+ 			ERROR("Failed to allocate key container\n");

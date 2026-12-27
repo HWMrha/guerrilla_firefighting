@@ -1,0 +1,61 @@
+# ------------------------------------------------------------------
+# Yocto / kas build artefacts (huge, fully regenerable)
+# ------------------------------------------------------------------
+/build/
+/downloads/
+/sstate-cache/
+/cache/
+bitbake-cookerdaemon.log
+pseudodone
+*.lock
+.kas_shell_history
+
+# ------------------------------------------------------------------
+# Upstream layers — cloned & pinned by kas from kas-project.yml
+# (only our own layer, meta-security-lab, is tracked)
+# ------------------------------------------------------------------
+/poky/
+/meta-arm/
+/meta-openembedded/
+/meta-security/
+/meta-selinux/
+/meta-rauc/
+
+# ------------------------------------------------------------------
+# PKI — NEVER commit keys or generated certificate material.
+# Only the OpenSSL config and the directory placeholder are tracked.
+# ------------------------------------------------------------------
+/pki/**
+!/pki/
+!/pki/openssl-ca.cnf
+!/pki/ca/
+!/pki/ca/.gitkeep
+*.key
+*.key.pem
+*.p12
+*.pfx
+
+# Lab script outputs (scripts/30-*, 40-*)
+/message.txt
+/message.txt.*
+/msg.txt
+/msg.*.smime
+/msg.recovered.txt
+
+# ------------------------------------------------------------------
+# Editors / OS / tooling
+# ------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+__pycache__/
+*.pyc
+
+# Phase 6-7 vuln lab artefacts (regenerable)
+/vuln/build/
+/vuln/pattern
+/vuln/payload
+/vuln/fmt_write

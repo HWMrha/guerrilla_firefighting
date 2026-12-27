@@ -1,0 +1,11 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          sysctl-hardening
+# Default-Start:     S
+# Default-Stop:
+# Short-Description: Apply P8/P9 sysctl hardening drop-ins
+### END INIT INFO
+case "$1" in
+  start|"") sysctl --system >/dev/null 2>&1 ;;
+esac
+exit 0

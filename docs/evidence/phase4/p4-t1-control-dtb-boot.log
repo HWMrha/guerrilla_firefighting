@@ -1,0 +1,45 @@
+P4-T1 — Runtime control DTB verification
+Date: 2026-11-09
+QEMU: 8.2.2
+Machine: virt,secure=on,acpi=off
+CPU: cortex-a57
+
+QEMU generated the original virt DTB using dumpdtb.
+The DTB was converted with 64 KiB padding and provisioned
+with the FIT public key using U-Boot mkimage -K -r.
+
+TF-A accepted the provisioned DTB and boot continued to U-Boot.
+No "Invalid Device Tree" error occurred.
+
+U-Boot command:
+fdt addr -c
+
+Output:
+Control fdt: 7e68e5d0
+
+U-Boot command:
+fdt addr 0x7e68e5d0
+
+Output:
+Working FDT set to 7e68e5d0
+
+U-Boot command:
+fdt print /signature/key-fit
+
+Observed properties:
+required = "conf"
+algo = "sha256,rsa2048"
+rsa,r-squared
+rsa,modulus
+rsa,exponent
+rsa,n0-inverse
+rsa,num-bits
+key-name-hint = "fit"
+
+Result:
+PASS — U-Boot's runtime control FDT contains the provisioned
+FIT public key and its required configuration-signature policy.
+
+Scope:
+This verifies DTB handoff and key visibility in U-Boot.
+It does not constitute an end-to-end signed Linux FIT boot test.
